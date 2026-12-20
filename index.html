@@ -45,17 +45,17 @@
     padding:14px var(--pad) 0;
     font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim2);
   }
-  .lang-sw{display:inline-flex;align-items:center;gap:2px;}
+  .lang-sw{display:inline-flex;align-items:center;gap:1px;}
   .lang-sw button{
     appearance:none;border:0;background:none;color:var(--dim2);
-    font-family:var(--sans);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
-    padding:6px 6px;cursor:pointer;transition:color .25s ease;
+    font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+    padding:6px 4.5px;cursor:pointer;transition:color .25s ease;
     position:relative;
   }
   .lang-sw button:hover{color:#bdbdbd;}
   .lang-sw button.on{color:#fff;font-weight:700;}
   .lang-sw button.on::after{
-    content:"";position:absolute;left:6px;right:6px;bottom:2px;height:1px;background:#fff;
+    content:"";position:absolute;left:4.5px;right:4.5px;bottom:2px;height:1px;background:#fff;
   }
 
   header{
@@ -340,6 +340,8 @@
       <button type="button" data-lang="en">EN</button>
       <button type="button" data-lang="ja">JP</button>
       <button type="button" data-lang="zh">CN</button>
+      <button type="button" data-lang="es">ES</button>
+      <button type="button" data-lang="ru">RU</button>
     </div>
   </div>
 
@@ -661,6 +663,26 @@
       newportDesc: '在版权发行团队 NEWPORT RECORD 担任 Publishing A&R，负责词曲署名与曲库管理，并统筹收歌及各项合作协调。',
       bfdDesc: '制作人 APRO 的系列企划项目，继 EP.02 之后，后续系列作品正在持续推进中。',
       untitledDesc: '目前正与海外主流厂牌联合筹备全新发行企划，目标于 2027 年上半年公开。'
+    },
+    es: {
+      heroName: 'Simon',
+      heroKo: 'Nombre coreano : Heejae Na',
+      aproDesc: 'Fundador del estudio creativo is different, productor y DJ. A partir de la serie BEAUTY FROM DIRTY, dirige la producción musical, el A&R y el management.',
+      paakDesc: 'Cantautor surcoreano con raíces en el Afrobeats y el R&B. Desde el EP NAMU!, está a cargo de la producción musical, el A&R y el management.',
+      othersDesc: 'Responsable del management de la serie OTHERS TALK en el canal de YouTube OTHERS, coordinando invitados, calendarios de rodaje y publicación, y colaboraciones externas.',
+      newportDesc: 'Publishing A&R en el equipo NEWPORT RECORD, gestionando créditos y catálogos editoriales, así como la búsqueda de canciones y colaboraciones.',
+      bfdDesc: 'Serie continua del productor APRO, con nuevas entregas en marcha tras el EP.02.',
+      untitledDesc: 'Proyecto de lanzamiento actualmente en preparación junto a un sello major internacional, previsto para la primera mitad de 2027.'
+    },
+    ru: {
+      heroName: 'Simon',
+      heroKo: 'Корейское имя : Heejae Na',
+      aproDesc: 'Основатель креативной студии is different, продюсер и DJ. Начиная с серии BEAUTY FROM DIRTY, курирует музыкальное продакшн-направление, A&R и менеджмент.',
+      paakDesc: 'Южнокорейский автор-исполнитель в жанрах Afrobeats и R&B. Начиная с EP NAMU!, отвечает за музыкальное производство, A&R и менеджмент артиста.',
+      othersDesc: 'Менеджмент ток-шоу OTHERS TALK на YouTube-канале OTHERS: букинг гостей, координация съёмок и релизов, а также внешние коллаборации.',
+      newportDesc: 'Publishing A&R в команде NEWPORT RECORD: управление авторскими кредитами и каталогом, подбор песен и координация коллабораций.',
+      bfdDesc: 'Продолжающаяся серия релизов продюсера APRO — вслед за EP.02 готовятся следующие части.',
+      untitledDesc: 'Совместный релиз-проект с зарубежным мейджор-лейблом на стадии подготовки, выход запланирован на первую половину 2027 года.'
     }
   };
 
