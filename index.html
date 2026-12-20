@@ -340,7 +340,7 @@
   </div>
 
   <header>
-    <h1 class="hero-name">Heejae Na</h1>
+    <h1 class="hero-name" data-i18n="heroName">Heejae Na</h1>
     <div class="hero-ko ko" data-i18n="heroKo">나희재</div>
     <div class="hero-roles">
       <div class="role-row">
@@ -619,6 +619,7 @@
 
   const i18n = {
     ko: {
+      heroName: 'Heejae Na',
       heroKo: '나희재',
       aproDesc: '크리에이티브 스튜디오 이즈디프런트의 대표이자 프로듀서 겸 DJ. BEAUTY FROM DIRTY 시리즈를 시작으로 음반 제작을 비롯한 A&R과 매니지먼트를 담당하고 있습니다.',
       paakDesc: '대한민국의 싱어송라이터, 아프로비츠와 R&B 기반의 아티스트. EP NAMU!를 시작으로 음반 제작을 비롯한 A&R, 매니지먼트를 담당하고 있습니다.',
@@ -628,7 +629,8 @@
       untitledDesc: '해외 메이저와 함께 준비 중인 발매 프로젝트가 있습니다. 2027년 상반기 공개를 목표로 진행하고 있습니다.'
     },
     en: {
-      heroKo: '',
+      heroName: 'Simon',
+      heroKo: 'Korean name : Heejae Na',
       aproDesc: 'Founder of creative studio is different, producer, and DJ. Beginning with the BEAUTY FROM DIRTY series, overseeing music production, A&R, and management.',
       paakDesc: 'South Korean singer-songwriter rooted in Afrobeats and R&B. Starting with the EP NAMU!, overseeing music production, A&R, and management.',
       othersDesc: 'Managing the talk series OTHERS TALK on the YouTube channel OTHERS, handling guest booking, shoot and upload scheduling, and external collaborations.',
@@ -637,7 +639,8 @@
       untitledDesc: 'A release project currently in preparation with an international major partner, slated for the first half of 2027.'
     },
     ja: {
-      heroKo: '',
+      heroName: 'Simon',
+      heroKo: '韓国名 : Heejae Na',
       aproDesc: 'クリエイティブスタジオ「is different」の代表であり、プロデューサー兼DJ。BEAUTY FROM DIRTYシリーズを皮切りに、音源制作をはじめとするA&Rおよびマネジメントを担当しています。',
       paakDesc: '韓国のシンガーソングライター、アフロビーツとR&Bを基盤とするアーティスト。EP『NAMU!』を皮切りに、音源制作をはじめとするA&Rおよびマネジメントを担当しています。',
       othersDesc: 'YouTubeチャンネル「OTHERS」のトークシリーズ「OTHERS TALK」のマネジメントを担当し、ゲストキャスティング、撮影・公開スケジュールの調整および外部コラボレーションを手掛けています。',
@@ -646,7 +649,8 @@
       untitledDesc: '海外メジャーと共同で準備中のリリースプロジェクトが進行中です。2027年上半期の公開を目指しています。'
     },
     zh: {
-      heroKo: '',
+      heroName: 'Simon',
+      heroKo: '韩文名 : Heejae Na',
       aproDesc: '创意工作室 is different 主理人兼制作人、DJ。从 BEAUTY FROM DIRTY 系列开始，负责音乐制作、A&R 及艺人经纪管理。',
       paakDesc: '韩国创作型歌手，以 Afrobeats 与 R&B 为核心风格。从 EP《NAMU!》开始，负责音乐制作、A&R 及艺人经纪管理。',
       othersDesc: '负责 YouTube 频道 OTHERS 旗下访谈系列 OTHERS TALK 的管理工作，统筹嘉宾邀约、拍摄与上线排期及对外合作。',
@@ -663,7 +667,6 @@
       const k = el.dataset.i18n;
       if (dict[k] !== undefined) {
         el.textContent = dict[k];
-        if (k === 'heroKo') el.style.display = dict[k] ? '' : 'none';
       }
     });
     document.querySelectorAll('.lang-sw button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
