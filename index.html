@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>HEEJAE NA — A&amp;R</title>
+<style>
+  :root{
+    --bg:#000;
+    --ink:#fff;
+    --dim:#8a8a8a;
+    --dim2:#5c5c5c;
+    --line:rgba(255,255,255,.16);
+    --line2:rgba(255,255,255,.36);
+    --pad:max(5vw,20px);
+    --sans:'Helvetica Neue',Helvetica,Arial,'Pretendard',-apple-system,BlinkMacSystemFont,sans-serif;
+    --ko:'Pretendard','Helvetica Neue',Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;min-width:0;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  html{background:var(--bg);-webkit-text-size-adjust:100%;overflow-x:clip;}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:var(--sans);font-weight:400;line-height:1.45;
+    letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{display:block;max-width:100%;}
+  .ko{font-family:var(--ko);font-weight:700;letter-spacing:-.045em;word-break:keep-all;}
+
+  .bar{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+    padding:18px var(--pad) 0;
+    font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim2);
+  }
+
+  header{
+    min-height:calc(100svh - 46px);
+    display:flex;flex-direction:column;justify-content:center;
+    padding:clamp(40px,9vh,90px) var(--pad) clamp(34px,6vh,64px);
+  }
+  .hero-name{
+    font-size:clamp(30px,10.4vw,140px);
+    font-weight:700;line-height:.9;letter-spacing:-.05em;
+    text-transform:uppercase;white-space:nowrap;
+    margin-left:-.03em;
+  }
+  .hero-ko{
+    margin-top:clamp(12px,2vh,18px);
+    font-size:clamp(13px,3.2vw,18px);
+    color:#b9b9b9;letter-spacing:.02em;
+  }
+  .hero-roles{
+    margin-top:clamp(26px,4.4vh,44px);
+    display:flex;flex-direction:column;gap:clamp(28px,4.4vh,40px);
+  }
+  .role-row{display:flex;flex-direction:column;gap:8px;}
+  .wordmark{
+    font-size:inherit;
+    font-size:clamp(17px,4.4vw,24px);
+    font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1;
+    color:#fff;
+  }
+  .wordmark.lc{letter-spacing:-.02em;text-transform:none;}
+  .role-logo{width:min(124px,32vw);height:auto;color:#fff;}
+  .role-logo.is{height:clamp(26px,6.4vw,32px);}
+  .role-row .txt{font-size:12.5px;color:var(--dim);letter-spacing:.02em;}
+  .scroll-cue{
+    width:2px;height:42px;background:#fff;margin:clamp(30px,5vh,48px) 0 0;
+    transform-origin:top;animation:cue 1.8s ease-in-out infinite;
+  }
+  @keyframes cue{0%,100%{transform:scaleY(.35);opacity:.35}50%{transform:scaleY(1);opacity:.9}}
+
+  section{padding:clamp(64px,11vh,120px) var(--pad);border-top:1px solid var(--line);}
+  .sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:clamp(28px,4.6vh,46px);}
+  .sec-head h2{
+    font-size:clamp(30px,7.6vw,56px);font-weight:700;line-height:.95;
+    letter-spacing:-.045em;text-transform:uppercase;
+  }
+  .sec-head small{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim2);white-space:nowrap;}
+
+  /* work list */
+  .work{border-top:2px solid #fff;}
+  .row{
+    display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(14px,4vw,26px);
+    align-items:start;padding:clamp(18px,3vh,26px) 0;border-bottom:2px solid #fff;
+    opacity:0;transform:translateY(16px);
+    transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.1,1),padding .35s ease;
+  }
+  .row.in{opacity:1;transform:none;}
+  .row:hover{padding-left:10px;}
+  .cover{
+    width:clamp(92px,26vw,150px);aspect-ratio:1/1;border-radius:2px;overflow:hidden;
+    background:#141414;flex:none;position:relative;
+  }
+  .cover img{width:100%;height:100%;object-fit:cover;}
+
+  /* embargo card */
+  .cover.embargo{background:#0b0b0b;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;}
+  .cover.embargo::before{
+    content:"";position:absolute;inset:-30%;
+    background:
+      radial-gradient(circle at 30% 30%,rgba(255,255,255,.16),transparent 55%),
+      radial-gradient(circle at 72% 68%,rgba(255,255,255,.09),transparent 58%);
+    filter:blur(14px);
+  }
+  .cover.embargo span{
+    position:relative;font-size:clamp(8px,2.1vw,10px);font-weight:700;
+    letter-spacing:.18em;text-transform:uppercase;color:#e2e2e2;text-align:center;line-height:1.5;
+  }
+  .row-body{min-width:0;}
+  .row-title{
+    font-size:clamp(20px,5vw,32px);font-weight:700;line-height:1.05;
+    letter-spacing:-.04em;text-transform:uppercase;
+  }
+  .row.locked .row-title{color:#f0f0f0;}
+  .row.locked .barred{
+    display:inline-block;height:.72em;width:clamp(56px,16vw,104px);
+    border-radius:2px;background:rgba(255,255,255,.22);vertical-align:-.04em;
+    filter:blur(3px);
+  }
+  .row-meta{
+    margin-top:9px;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:8px 10px;
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);
+  }
+  .row-meta .dot{width:3px;height:3px;border-radius:50%;background:var(--dim2);flex:none;}
+  .row-links{display:flex;align-items:center;gap:14px;margin-top:12px;}
+  .row-links a{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--line2);color:#dcdcdc;transition:background .3s ease,color .3s ease,border-color .3s ease;}
+  .row-links a svg{width:14px;height:14px;}
+  .row-links a:hover,.row-links a:active{background:#fff;color:#000;border-color:#fff;}
+
+  .row-meta .up{
+    display:inline-flex;align-items:center;justify-content:center;
+    height:26px;padding:0 11px;border-radius:999px;
+    color:#fff;border:1px solid var(--line2);
+    letter-spacing:.14em;line-height:1;text-indent:.14em;
+  }
+
+  /* artists */
+  .artist{
+    display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,4.4vw,30px);
+    padding:clamp(24px,4.6vh,36px) 0;border-bottom:1px solid var(--line);
+    opacity:0;transform:translateY(16px);
+    transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.1,1);
+  }
+  .artist.in{opacity:1;transform:none;}
+  .portrait{
+    width:clamp(80px,23vw,132px);aspect-ratio:1/1;border-radius:2px;overflow:hidden;
+    background:#141414;flex:none;
+  }
+  .portrait img{
+    width:100%;height:100%;object-fit:cover;
+    filter:grayscale(1) contrast(1.06);
+    transition:filter .7s ease,transform .7s cubic-bezier(.2,.7,.1,1);
+  }
+  .artist:hover .portrait img{filter:grayscale(0) contrast(1);transform:scale(1.03);}
+  .artist-main{min-width:0;display:flex;flex-direction:column;}
+  .artist-top{display:flex;justify-content:space-between;align-items:baseline;gap:6px 14px;flex-wrap:wrap;}
+  .artist h3{font-size:clamp(26px,7.4vw,48px);font-weight:700;letter-spacing:-.045em;line-height:.95;text-transform:uppercase;}
+  .artist .role{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim2);text-align:right;}
+  .artist p{margin-top:14px;max-width:46ch;font-size:14px;color:var(--dim);letter-spacing:0;line-height:1.65;}
+  .links{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px;}
+  .links a{
+    width:46px;height:46px;border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;
+    color:#d0d0d0;border:1px solid var(--line);
+    transition:color .3s ease,border-color .3s ease,background .3s ease,transform .3s ease;
+  }
+  .links a svg{width:19px;height:19px;display:block;}
+  .links a:hover,.links a:active{color:#000;background:#fff;border-color:#fff;transform:translateY(-1px);}
+
+  /* management / publishing */
+  .card-block{
+    padding:clamp(24px,4.6vh,36px) 0;border-bottom:1px solid var(--line);
+    opacity:0;transform:translateY(16px);
+    transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.1,1);
+  }
+  .card-block.in{opacity:1;transform:none;}
+  .logo-line{width:min(180px,52vw);height:auto;color:#fff;margin-bottom:clamp(12px,2vh,16px);}
+  .logo-line.others{width:min(132px,38vw);}
+  .block-top{display:flex;justify-content:flex-start;align-items:baseline;gap:6px 12px;flex-wrap:wrap;margin-top:2px;}
+  .block-top h3{font-size:clamp(24px,6.6vw,44px);font-weight:700;letter-spacing:-.045em;line-height:.95;text-transform:uppercase;}
+  .block-top .role{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim2);}
+  .card-block p{margin-top:14px;max-width:54ch;font-size:14px;color:var(--dim);letter-spacing:0;line-height:1.65;}
+
+  /* in progress */
+  .teaser{
+    position:relative;border:1px solid var(--line);border-radius:3px;overflow:hidden;
+    padding:clamp(26px,5vh,44px) clamp(20px,5vw,36px);
+    background:linear-gradient(150deg,#111 0%,#050505 60%,#0d0d0d 100%);
+  }
+  .teaser::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(circle at 82% 12%,rgba(255,255,255,.10),transparent 52%);
+  }
+  .teaser .tag{
+    position:relative;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);
+  }
+  .teaser .masked{
+    position:relative;margin-top:clamp(18px,3vh,26px);
+    font-size:clamp(28px,8vw,58px);font-weight:700;line-height:.95;letter-spacing:-.045em;
+    text-transform:uppercase;color:#fff;
+  }
+  .teaser .masked em{font-style:normal;background:rgba(255,255,255,.26);border-radius:3px;color:transparent;filter:blur(6px);}
+  .teaser p{position:relative;margin-top:clamp(16px,2.6vh,22px);max-width:50ch;font-size:13.5px;line-height:1.7;color:#a8a8a8;}
+  .teaser .lock{
+    position:relative;margin-top:clamp(20px,3.4vh,28px);display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+  }
+  .teaser .lock span{
+    display:inline-flex;align-items:center;justify-content:center;
+    height:30px;padding:0 13px;border-radius:999px;
+    font-size:10.5px;letter-spacing:.16em;text-indent:.16em;line-height:1;text-transform:uppercase;color:#dcdcdc;
+    border:1px solid var(--line2);
+  }
+
+  footer{
+    padding:clamp(26px,4.6vh,44px) var(--pad) calc(48px + env(safe-area-inset-bottom));
+    border-top:1px solid var(--line);
+  }
+  footer .fname{
+    font-size:clamp(34px,11.4vw,110px);font-weight:700;line-height:.9;
+    letter-spacing:-.05em;text-transform:uppercase;white-space:nowrap;
+  }
+  .contact{display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:20px;background:#0b0b0b;}
+  .btn{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    min-height:56px;padding:12px 14px;
+    border:0;border-radius:14px;background:none;
+    color:#fff;font-size:13.5px;font-weight:500;letter-spacing:.01em;
+    transition:background .3s ease;
+  }
+  .btn .lbl{display:flex;align-items:center;gap:12px;min-width:0;}
+  .btn .lbl svg{width:17px;height:17px;flex:none;opacity:.65;}
+  .btn .lbl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .btn .arrow{width:19px;height:19px;flex:none;opacity:.45;transition:transform .3s ease,opacity .3s ease;}
+  .btn:hover,.btn:active{background:#181818;}
+  .btn:hover .arrow,.btn:active .arrow{transform:translate(3px,-3px);opacity:1;}
+  .btn.solid,.btn.ghost{background:none;color:#fff;border-color:transparent;}
+  .fmeta{
+    margin-top:0;padding-top:0;border-top:0;
+    display:flex;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;
+    font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim2);
+  }
+
+  @media (min-width:820px){
+    .hero-roles{flex-direction:row;gap:44px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important;}
+    .row,.artist,.card-block{opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="bar"><span>Seoul, KR</span><span>A&amp;R</span></div>
+
+  <header>
+    <h1 class="hero-name">Heejae Na</h1>
+    <div class="hero-ko ko">나희재</div>
+    <div class="hero-roles">
+      <div class="role-row">
+        <div class="wordmark lc">sameOTHER</div>
+        <div class="txt">Artist A&amp;R &amp; Management</div>
+      </div>
+      <div class="role-row">
+        <img class="role-logo" src="newport-record.png" alt="NEWPORT RECORD">
+        <div class="txt">Publishing A&amp;R</div>
+      </div>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"></div>
+  </header>
+
+  <section>
+    <div class="sec-head">
+      <h2>Selected Work</h2>
+      <small>2026</small>
+    </div>
+
+    <div class="work">
+      <div class="row">
+        <div class="cover"><img src="cover-namu.jpg" alt="NAMU! 커버" loading="lazy"></div>
+        <div class="row-body">
+          <div class="row-title">NAMU!</div>
+          <div class="row-meta"><span>PAAK</span><span class="dot"></span><span>2026.07.05</span></div>
+          <div class="row-links">
+            <a href="https://open.spotify.com/album/4P0gl1yPbph5fkA6hu1KHd" target="_blank" rel="noopener" aria-label="NAMU! Spotify"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="9.1" stroke-width="1.6"/><path d="M7.4 9.5c3.1-.9 6.5-.5 9.2 1.1" stroke-width="1.5"/><path d="M8.1 12.4c2.6-.7 5.4-.4 7.7.9" stroke-width="1.4"/><path d="M8.8 15.2c2.1-.5 4.4-.3 6.3.7" stroke-width="1.3"/></svg></a>
+            <a href="https://www.youtube.com/results?search_query=PAAK+NAMU%21+COT+MILLI" target="_blank" rel="noopener" aria-label="NAMU! YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.2" y="5.4" width="19.6" height="13.2" rx="4"/><path d="M10.4 9.3 L15.2 12 L10.4 14.7 Z" fill="currentColor" stroke="none"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="cover"><img src="cover-beauty.jpg" alt="BEAUTY FROM DIRTY EP.02 커버" loading="lazy"></div>
+        <div class="row-body">
+          <div class="row-title">Beauty From Dirty EP.02</div>
+          <div class="row-meta"><span>APRO</span><span class="dot"></span><span>2026.10.07</span></div>
+          <div class="row-links">
+            <a href="https://open.spotify.com/album/6kC0JD9Byoxb27dtaPjmVY" target="_blank" rel="noopener" aria-label="Beauty From Dirty EP.02 Spotify"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="9.1" stroke-width="1.6"/><path d="M7.4 9.5c3.1-.9 6.5-.5 9.2 1.1" stroke-width="1.5"/><path d="M8.1 12.4c2.6-.7 5.4-.4 7.7.9" stroke-width="1.4"/><path d="M8.8 15.2c2.1-.5 4.4-.3 6.3.7" stroke-width="1.3"/></svg></a>
+            <a href="https://www.youtube.com/results?search_query=APRO+BEAUTY+FROM+DIRTY+EP.02" target="_blank" rel="noopener" aria-label="Beauty From Dirty EP.02 YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.2" y="5.4" width="19.6" height="13.2" rx="4"/><path d="M10.4 9.3 L15.2 12 L10.4 14.7 Z" fill="currentColor" stroke="none"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="row locked">
+        <div class="cover embargo"><span>Coming<br>Soon</span></div>
+        <div class="row-body">
+          <div class="row-title">Coming Soon</div>
+          <div class="row-meta"><span class="up">2027</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Artists</h2>
+      <small>Represented</small>
+    </div>
+
+    <div class="artist">
+      <div class="portrait"><img src="apro.jpg" alt="APRO" loading="lazy"></div>
+      <div class="artist-main">
+        <div class="artist-top">
+          <h3>APRO</h3>
+          <div class="role">A&amp;R &amp; Management</div>
+        </div>
+        <p>크리에이티브 스튜디오 이즈디프런트의 대표이자 프로듀서 겸 DJ. Beauty From Dirty 시리즈를 비롯한 작업의 A&amp;R과 매니지먼트를 맡고 있습니다.</p>
+        <div class="links">
+          <a href="https://www.instagram.com/aproavenue" aria-label="APRO Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://www.youtube.com/@apro_official" aria-label="APRO YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.2" y="5.4" width="19.6" height="13.2" rx="4"/><path d="M10.4 9.3 L15.2 12 L10.4 14.7 Z" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://open.spotify.com/artist/779Q9oJXqbVHN4DbtTYa6O" aria-label="APRO Spotify"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="9.1" stroke-width="1.6"/><path d="M7.4 9.5c3.1-.9 6.5-.5 9.2 1.1" stroke-width="1.5"/><path d="M8.1 12.4c2.6-.7 5.4-.4 7.7.9" stroke-width="1.4"/><path d="M8.8 15.2c2.1-.5 4.4-.3 6.3.7" stroke-width="1.3"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="artist">
+      <div class="portrait"><img src="paak.jpg" alt="PAAK" loading="lazy"></div>
+      <div class="artist-main">
+        <div class="artist-top">
+          <h3>PAAK</h3>
+          <div class="role">A&amp;R &amp; Management</div>
+        </div>
+        <p>2026년 NAMU!를 비롯한 발매 작업의 A&amp;R과 매니지먼트를 담당합니다.</p>
+        <div class="links">
+          <a href="https://www.instagram.com/omopaak/" aria-label="PAAK Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://www.youtube.com/channel/UC0MpHIzbgXg4JZ99F7e0FMg" aria-label="PAAK YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.2" y="5.4" width="19.6" height="13.2" rx="4"/><path d="M10.4 9.3 L15.2 12 L10.4 14.7 Z" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://open.spotify.com/artist/03sYskre0oa1U6nuso7EEL" aria-label="PAAK Spotify"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="9.1" stroke-width="1.6"/><path d="M7.4 9.5c3.1-.9 6.5-.5 9.2 1.1" stroke-width="1.5"/><path d="M8.1 12.4c2.6-.7 5.4-.4 7.7.9" stroke-width="1.4"/><path d="M8.8 15.2c2.1-.5 4.4-.3 6.3.7" stroke-width="1.3"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Management</h2>
+      <small>Channel &amp; Content</small>
+    </div>
+
+    <div class="card-block">
+      <img class="logo-line others" src="others-talk.svg" alt="OTHERS TALK" loading="lazy">
+      <div class="block-top">
+        <div class="role">Channel Management</div>
+      </div>
+      <p>유튜브 채널 OTHERS의 토크 시리즈 아더스토크 매니지먼트를 맡아 게스트 섭외, 촬영·업로드 일정 조율 및 외부 협업을 담당하고 있습니다.</p>
+      <div class="links">
+        <a href="https://www.instagram.com/othersxothers/" aria-label="OTHERS Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.youtube.com/@othersxothers" aria-label="OTHERS YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.2" y="5.4" width="19.6" height="13.2" rx="4"/><path d="M10.4 9.3 L15.2 12 L10.4 14.7 Z" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://othersstudio.github.io/others-studio/" aria-label="OTHERS Website"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.4 9h17.2M3.4 15h17.2"/><path d="M12 3a13.2 13.2 0 0 1 0 18M12 3a13.2 13.2 0 0 0 0 18"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Publishing</h2>
+      <small>A&amp;R</small>
+    </div>
+
+    <div class="card-block">
+      <img class="logo-line" src="newport-record.png" alt="NEWPORT RECORD" loading="lazy">
+      <div class="block-top">
+        <div class="role">Publishing A&amp;R</div>
+      </div>
+      <p>퍼블리싱 팀 뉴포트 레코드에서 퍼블리싱 A&amp;R을 맡고 있습니다. 작곡·작사 크레딧과 카탈로그를 관리하고, 곡 수급과 협업을 조율합니다.</p>
+      <div class="links">
+        <a href="https://www.instagram.com/newportrecord" aria-label="NEWPORT RECORD Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>In Progress</h2>
+      <small>2027</small>
+    </div>
+
+    <div class="teaser">
+      <div class="tag">Project — In Preparation</div>
+      <div class="masked">Untitled <em>2027</em></div>
+      <p>해외 메이저와 함께 준비 중인 발매 프로젝트가 있습니다. 2027년 상반기 공개를 목표로 진행하고 있습니다.</p>
+      <div class="lock"><span>Under Embargo</span><span>2027 H1</span><span>Details to come</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Contact</h2>
+      <small>Get in touch</small>
+    </div>
+
+    <div class="contact">
+      <a class="btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=so@is-different.com" target="_blank" rel="noopener">
+        <span class="lbl">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.6" y="5" width="18.8" height="14" rx="2.4"/><path d="M3.4 6.6 12 12.9l8.6-6.3"/></svg>
+          <span>so@is-different.com</span>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+      </a>
+      <a class="btn" href="https://www.instagram.com/naglwo/" target="_blank" rel="noopener">
+        <span class="lbl">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+          <span>@naglwo</span>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="fmeta">
+      <span>A&amp;R · sameOTHER</span>
+      <span>Seoul, KR</span>
+    </div>
+  </footer>
+
+<script>
+  const els = document.querySelectorAll('.row, .artist, .card-block');
+  if (window.IntersectionObserver) {
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(el => io.observe(el));
+  } else { els.forEach(el => el.classList.add('in')); }
+</script>
+</body>
+</html>
