@@ -195,6 +195,57 @@
   .block-top .role{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim2);}
   .card-block p{margin-top:14px;max-width:54ch;font-size:14px;color:var(--dim);letter-spacing:0;line-height:1.65;}
 
+  /* publishing catalog */
+  .pub-wrap{margin-top:clamp(22px,3.6vh,30px);padding-top:clamp(18px,3vh,24px);border-top:1px solid var(--line);}
+  .pub-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;}
+  .pub-bar .lbl{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim2);}
+  .pub-toggle{
+    display:inline-flex;align-items:center;gap:2px;padding:2px;
+    border:1px solid var(--line);border-radius:999px;background:#090909;
+  }
+  .pub-toggle button{
+    appearance:none;border:0;background:none;color:var(--dim);
+    font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+    padding:5px 10px;border-radius:999px;cursor:pointer;transition:background .25s ease,color .25s ease;
+  }
+  .pub-toggle button.on{background:#fff;color:#000;font-weight:700;}
+  .pub-rail{
+    display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px;
+  }
+  .pub-rail::-webkit-scrollbar{display:none;}
+  .pub-item{
+    flex:0 0 clamp(114px,30vw,148px);scroll-snap-align:start;
+    display:flex;flex-direction:column;gap:8px;min-width:0;
+  }
+  .pub-cover{
+    width:100%;aspect-ratio:1/1;border-radius:2px;overflow:hidden;
+    background:#141414;border:1px solid rgba(255,255,255,.08);
+  }
+  .pub-cover img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.1,1);}
+  .pub-item:hover .pub-cover img{transform:scale(1.04);}
+  .pub-info{min-width:0;display:flex;flex-direction:column;gap:2px;}
+  .pub-title{
+    font-size:12px;font-weight:700;line-height:1.25;letter-spacing:-.02em;color:#fff;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .pub-artist{
+    font-size:11px;line-height:1.3;color:var(--dim);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .pub-rail.list{
+    display:flex;flex-direction:column;gap:0;overflow-x:visible;scroll-snap-type:none;padding-bottom:0;
+  }
+  .pub-rail.list .pub-item{
+    flex:none;flex-direction:row;align-items:center;gap:14px;
+    padding:10px 0;border-bottom:1px solid var(--line);
+  }
+  .pub-rail.list .pub-item:last-child{border-bottom:0;}
+  .pub-rail.list .pub-cover{width:46px;flex:none;}
+  .pub-rail.list .pub-info{flex:1;}
+  .pub-rail.list .pub-title{font-size:13px;-webkit-line-clamp:1;}
+  .pub-rail.list .pub-artist{font-size:11.5px;}
+
   /* in progress */
   .teaser{
     position:relative;border:1px solid var(--line);border-radius:3px;overflow:hidden;
@@ -396,7 +447,81 @@
       <div class="links">
         <a href="https://www.instagram.com/newportrecord" aria-label="NEWPORT RECORD Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></a>
       </div>
-    </div>
+
+      <div class="pub-wrap">
+        <div class="pub-bar">
+          <span class="lbl">Recent Works</span>
+          <div class="pub-toggle" role="group" aria-label="Catalog view">
+            <button type="button" class="on" data-view="scroll">Scroll</button>
+            <button type="button" data-view="list">List</button>
+          </div>
+        </div>
+        <div class="pub-rail" id="pubRail">
+          <a class="pub-item" href="https://open.spotify.com/track/3TPPESvMtVS5zt7FAX2M9n" target="_blank" rel="noopener">
+            <div class="pub-cover"><img src="pub-kiikii.jpg" alt="WhyKiiiKiii 커버" loading="lazy"></div>
+            <div class="pub-info">
+              <div class="pub-title">WhyKiiiKiii</div>
+              <div class="pub-artist">KiiiKiii</div>
+            </div>
+          </a>
+          <a class="pub-item" href="https://open.spotify.com/album/6kC0JD9Byoxb27dtaPjmVY" target="_blank" rel="noopener">
+            <div class="pub-cover"><img src="cover-beauty.jpg" alt="BEAUTY FROM DIRTY EP.02 커버" loading="lazy"></div>
+            <div class="pub-info">
+              <div class="pub-title">BEAUTY FROM DIRTY EP.02</div>
+              <div class="pub-artist">APRO</div>
+            </div>
+          </a>
+          <a class="pub-item" href="https://open.spotify.com/album/31kYq6DtW2hNGHKwzQ9WC4" target="_blank" rel="noopener">
+            <div class="pub-cover"><img src="pub-colde.jpg" alt="ICY BABY 커버" loading="lazy"></div>
+            <div class="pub-info">
+              <div class="pub-title">ICY BABY</div>
+              <div class="pub-artist">Colde</div>
+            </div>
+          </a>
+          <a class="pub-item" href="https://open.spotify.com/album/5hYH4zxmh1ePXZaxFyj9wB" target="_blank" rel="noopener">
+            <div class="pub-cover"><img src="pub-evan.jpg" alt="DEATH OF ME 커버" loading="lazy"></div>
+            <div class="pub-info">
+              <div class="pub-title">DEATH OF ME</div>
+              <div class="pub-artist">EVAN</div>
+            </div>
+          </a>
+          <a class="pub-item" href="https://open.spotify.com/track/3mDijmvVU0n5zmBVy7k75R" target="_blank" rel="noopener">
+            <div class="pub-cover"><img src="pub-pentagon.jpg" alt="Coward 커버" loading="lazy"></div>
+            <div class="pub-info">
+              <div class="pub-title">Coward</div>
+              <div class="pub-artist">PENTAGON</div>
+            </div>
+          </a>
+          <a class="pub-item" href="https://open.spotify.com/track/5JtOF5nBbjHmcvEhFKL79F" target="_blank" rel="noopener">
+            <div class="pub-cover"><img src="pub-smtm.jpg" alt="Show Me The Money 12 Final 커버" loading="lazy"></div>
+            <div class="pub-info">
+              <div class="pub-title">Show Me The Money 12 Final</div>
+              <div class="pub-artist">Various Artists</div>
+            </div>
+          </a>
+          <a class="pub-item" href="https://open.spotify.com/album/4P0gl1yPbph5fkA6hu1KHd" target="_blank" rel="noopener">
+            <div class="pub-cover"><img src="cover-namu.jpg" alt="NAMU! 커버" loading="lazy"></div>
+            <div class="pub-info">
+              <div class="pub-title">NAMU!</div>
+              <div class="pub-artist">PAAK</div>
+            </div>
+          </a>
+          <a class="pub-item" href="https://open.spotify.com/track/3HJv8wl2floAQn4Kjkk88u" target="_blank" rel="noopener">
+            <div class="pub-cover"><img src="pub-kidmilli.jpg" alt="LOVESICK 커버" loading="lazy"></div>
+            <div class="pub-info">
+              <div class="pub-title">LOVESICK</div>
+              <div class="pub-artist">Kid Milli</div>
+            </div>
+          </a>
+          <a class="pub-item" href="https://open.spotify.com/track/0M0vCcrfDkOlunQn43h2zW" target="_blank" rel="noopener">
+            <div class="pub-cover"><img src="pub-kambo.jpg" alt="WHITE OUT 커버" loading="lazy"></div>
+            <div class="pub-info">
+              <div class="pub-title">WHITE OUT</div>
+              <div class="pub-artist">KAMBO</div>
+            </div>
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -453,6 +578,14 @@
     }, { threshold: 0.12 });
     els.forEach(el => io.observe(el));
   } else { els.forEach(el => el.classList.add('in')); }
+
+  const pubRail = document.getElementById('pubRail');
+  document.querySelectorAll('.pub-toggle button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.pub-toggle button').forEach(b => b.classList.toggle('on', b === btn));
+      pubRail.classList.toggle('list', btn.dataset.view === 'list');
+    });
+  });
 </script>
 </body>
 </html>
