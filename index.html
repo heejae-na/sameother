@@ -247,6 +247,7 @@
   .pub-rail.list .pub-artist{font-size:11.5px;}
 
   /* in progress */
+  .teaser-list{display:flex;flex-direction:column;gap:clamp(16px,2.8vh,24px);}
   .teaser{
     position:relative;border:1px solid var(--line);border-radius:3px;overflow:hidden;
     padding:clamp(26px,5vh,44px) clamp(20px,5vw,36px);
@@ -531,11 +532,20 @@
       <small>2027</small>
     </div>
 
-    <div class="teaser">
-      <div class="tag">Project — In Preparation</div>
-      <div class="masked">Untitled <em>2027</em></div>
-      <p>해외 메이저와 함께 준비 중인 발매 프로젝트가 있습니다. 2027년 상반기 공개를 목표로 진행하고 있습니다.</p>
-      <div class="lock"><span>Under Embargo</span><span>2027 H1</span><span>Details to come</span></div>
+    <div class="teaser-list">
+      <div class="teaser">
+        <div class="tag">Series — Ongoing</div>
+        <div class="masked">BEAUTY FROM DIRTY Series</div>
+        <p>프로듀서 APRO의 연작 프로젝트로, EP.02에 이어 후속 시리즈 발매가 계속 진행 중입니다.</p>
+        <div class="lock"><span>APRO</span><span>Ongoing Series</span><span>Next Chapter</span></div>
+      </div>
+
+      <div class="teaser">
+        <div class="tag">Project — In Preparation</div>
+        <div class="masked">Untitled <em>2027</em></div>
+        <p>해외 메이저와 함께 준비 중인 발매 프로젝트가 있습니다. 2027년 상반기 공개를 목표로 진행하고 있습니다.</p>
+        <div class="lock"><span>Under Embargo</span><span>2027 H1</span><span>Details to come</span></div>
+      </div>
     </div>
   </section>
 
