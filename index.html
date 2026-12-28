@@ -189,24 +189,12 @@
   .row-mv:hover,.row-mv:active{opacity:.88;}
   .mv-thumb{
     position:relative;flex:none;
-    width:clamp(132px,38vw,210px);aspect-ratio:16/9;
+    width:clamp(124px,34vw,180px);aspect-ratio:4/3;
     border-radius:2px;overflow:hidden;background:#141414;
     border:1px solid var(--line);
   }
   .mv-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.7,.1,1);}
   .row-mv:hover .mv-thumb img{transform:scale(1.03);}
-  .mv-play{
-    position:absolute;inset:0;display:grid;place-items:center;
-    background:rgba(0,0,0,.22);
-  }
-  .mv-play span{
-    width:32px;height:32px;border-radius:50%;
-    background:rgba(0,0,0,.62);border:1px solid rgba(255,255,255,.72);
-    display:grid;place-items:center;color:#fff;
-    transition:background .3s ease,color .3s ease,transform .3s ease;
-  }
-  .row-mv:hover .mv-play span{background:#fff;color:#000;transform:scale(1.06);}
-  .mv-play svg{width:12px;height:12px;margin-left:2px;}
   .mv-info{min-width:0;display:flex;flex-direction:column;gap:6px;}
   .mv-label{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim2);}
   .mv-title{
@@ -449,7 +437,6 @@
         <a class="row-mv" href="https://youtu.be/hcmk_ljQM0s?si=ca0LgLQ8_SX9NQRx" target="_blank" rel="noopener">
           <div class="mv-thumb">
             <img src="mv-gach.jpg" alt="GACH (Feat. Garzón Robie, DeVita) MV 썸네일" loading="lazy">
-            <div class="mv-play" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5.5v13l11-6.5z"/></svg></span></div>
           </div>
           <div class="mv-info">
             <div class="mv-label">Official Music Video</div>
