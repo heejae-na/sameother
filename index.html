@@ -449,9 +449,15 @@
           </div>
         </div>
         <div class="row-mv">
-          <button class="mv-player" type="button" data-yt="hcmk_ljQM0s" aria-label="GACH (Feat. Garzón Robie, DeVita) MV 재생">
-            <img src="mv-gach.jpg?v=3" alt="GACH (Feat. Garzón Robie, DeVita) MV 썸네일" loading="lazy">
-          </button>
+          <div class="mv-player">
+            <iframe
+              src="https://www.youtube.com/embed/hcmk_ljQM0s?rel=0&playsinline=1"
+              title="GACH (Feat. Garzón Robie, DeVita) MV"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen></iframe>
+          </div>
           <div class="mv-info">
             <div class="mv-meta">
               <div class="mv-label">Official Music Video</div>
@@ -702,21 +708,6 @@
     btn.addEventListener('click', () => {
       document.querySelectorAll('.pub-toggle button').forEach(b => b.classList.toggle('on', b === btn));
       pubRail.classList.toggle('list', btn.dataset.view === 'list');
-    });
-  });
-
-  document.querySelectorAll('.mv-player[data-yt]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      if (btn.querySelector('iframe')) return;
-      const id = btn.getAttribute('data-yt');
-      const iframe = document.createElement('iframe');
-      iframe.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;
-      iframe.title = btn.getAttribute('aria-label') || 'YouTube video player';
-      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-      iframe.allowFullscreen = true;
-      btn.innerHTML = '';
-      btn.appendChild(iframe);
-      btn.style.cursor = 'default';
     });
   });
 
