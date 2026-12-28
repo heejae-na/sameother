@@ -202,17 +202,20 @@
     position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000;
   }
   .mv-info{
-    min-width:0;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;
+    min-width:0;display:flex;flex-direction:column;gap:5px;
   }
-  .mv-text{min-width:0;display:flex;flex-direction:column;gap:5px;}
+  .mv-meta{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
   .mv-label{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim2);}
   .mv-title{
-    font-size:clamp(16px,4.2vw,22px);font-weight:700;line-height:1.2;
-    letter-spacing:-.025em;color:#fff;
+    font-size:clamp(12px,3.6vw,20px);font-weight:700;line-height:1.25;
+    letter-spacing:-.03em;color:#fff;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
   .mv-cta{
-    flex:none;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
-    text-decoration:none;border-bottom:1px solid var(--line2);padding-bottom:2px;
+    flex:none;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
+    text-decoration:none;border-bottom:1px solid var(--line2);padding-bottom:1px;
     transition:color .25s ease,border-color .25s ease;
   }
   .mv-cta:hover,.mv-cta:active{color:#fff;border-color:#fff;}
@@ -447,14 +450,14 @@
         </div>
         <div class="row-mv">
           <button class="mv-player" type="button" data-yt="hcmk_ljQM0s" aria-label="GACH (Feat. Garzón Robie, DeVita) MV 재생">
-            <img src="mv-gach.jpg" alt="GACH (Feat. Garzón Robie, DeVita) MV 썸네일" loading="lazy">
+            <img src="mv-gach.jpg?v=3" alt="GACH (Feat. Garzón Robie, DeVita) MV 썸네일" loading="lazy">
           </button>
           <div class="mv-info">
-            <div class="mv-text">
+            <div class="mv-meta">
               <div class="mv-label">Official Music Video</div>
-              <div class="mv-title">GACH (Feat. Garzón Robie, DeVita) MV</div>
+              <a class="mv-cta" href="https://youtu.be/hcmk_ljQM0s?si=ca0LgLQ8_SX9NQRx" target="_blank" rel="noopener">YouTube ↗</a>
             </div>
-            <a class="mv-cta" href="https://youtu.be/hcmk_ljQM0s?si=ca0LgLQ8_SX9NQRx" target="_blank" rel="noopener">YouTube ↗</a>
+            <div class="mv-title">GACH (Feat. Garzón Robie, DeVita) MV</div>
           </div>
         </div>
       </div>
